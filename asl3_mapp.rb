@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 
 # This script assists with the new install of AllStarLink version 3.
-# It installs AllScan Dashboard, DVSwitch Server, Supermon-NG, SM-Elite, SkywarnPlus-NG,
+# It installs AllScan Dashboard, DVSwitch Server, SM-Elite, SkywarnPlus-NG,
 # saytime-weather-rb, sayip-node-utils, and internet-monitor (mobile nodes).
 #
 # Copyright (C) 2026 Jory A. Pratt - W5GLE <geekypenguin@gmail.com>
@@ -373,17 +373,6 @@ def install_sm_elite
   log(:info, 'First-time admin setup code: sudo cat /var/lib/sm-elite/setup-code')
 end
 
-def install_supermon_ng
-  if deb_package_installed?('supermon-ng')
-    log(:info, 'Supermon-NG is already installed; skipping installation.')
-    return
-  end
-
-  log(:info, 'Installing Supermon-NG...')
-  apt_install_package!('supermon-ng')
-  log(:info, 'Supermon-NG installation completed successfully')
-end
-
 def install_skywarnplus_ng
   if deb_package_installed?('skywarnplus-ng') || deb_package_installed?('skywarnplus-ng-all')
     log(:info, 'SkywarnPlus-NG is already installed; skipping installation.')
@@ -447,15 +436,15 @@ def usage
     Options:
       -a    Install AllScan
       -d    Install DVSwitch
-      -e    Install SM-Elite (from hardenedpenguin APT)
-      -s    Install Supermon-NG
+      -s    Install SM-Elite (from hardenedpenguin APT; replaces Supermon-NG)
+      -e    Install SM-Elite (alias for -s)
       -w    Install SkywarnPlus-NG (from hardenedpenguin APT)
       -y    Install saytime-weather-rb (Ruby saytime + weather)
       -i    Install sayip-node-utils (NODE_NUMBER env or prompt)
       -m    Install internet-monitor (mobile nodes; NODE_NUMBER env or prompt)
       -h    Display this help message
 
-    You can combine options (e.g. #{$PROGRAM_NAME} -a -d -e -s -w -y -i -m).
+    You can combine options (e.g. #{$PROGRAM_NAME} -a -d -s -w -y -i -m).
   USAGE
 end
 
@@ -477,7 +466,6 @@ ensure_work_dir!
 install_allscan_flag = false
 install_dvswitch_flag = false
 install_sm_elite_flag = false
-install_supermon_ng_flag = false
 install_skywarnplus_ng_flag = false
 install_saytime_weather_rb_flag = false
 install_sayip_node_utils_flag = false
@@ -486,8 +474,8 @@ install_internet_monitor_flag = false
 OptionParser.new do |opts|
   opts.on('-a') { install_allscan_flag = true }
   opts.on('-d') { install_dvswitch_flag = true }
-  opts.on('-e') { install_sm_elite_flag = true }
-  opts.on('-s') { install_supermon_ng_flag = true }
+  opts.on('-s') { install_sm_elite_flag = true }
+  opts.on('-e') { install_sm_elite_flag = true } # alias for -s
   opts.on('-w') { install_skywarnplus_ng_flag = true }
   opts.on('-y') { install_saytime_weather_rb_flag = true }
   opts.on('-i') { install_sayip_node_utils_flag = true }
@@ -495,12 +483,12 @@ OptionParser.new do |opts|
   opts.on('-h') { puts usage; exit 0 }
 end.parse!
 
-if !install_allscan_flag && !install_dvswitch_flag && !install_sm_elite_flag && !install_supermon_ng_flag && !install_skywarnplus_ng_flag && !install_saytime_weather_rb_flag && !install_sayip_node_utils_flag && !install_internet_monitor_flag
+if !install_allscan_flag && !install_dvswitch_flag && !install_sm_elite_flag && !install_skywarnplus_ng_flag && !install_saytime_weather_rb_flag && !install_sayip_node_utils_flag && !install_internet_monitor_flag
   puts usage
   exit 1
 end
 
-needs_hardenedpenguin_apt = install_sm_elite_flag || install_supermon_ng_flag || install_skywarnplus_ng_flag ||
+needs_hardenedpenguin_apt = install_sm_elite_flag || install_skywarnplus_ng_flag ||
                             install_saytime_weather_rb_flag || install_sayip_node_utils_flag || install_internet_monitor_flag
 
 begin
@@ -509,7 +497,6 @@ begin
   install_allscan if install_allscan_flag
   install_dvswitch if install_dvswitch_flag
   install_sm_elite if install_sm_elite_flag
-  install_supermon_ng if install_supermon_ng_flag
   install_skywarnplus_ng if install_skywarnplus_ng_flag
   install_saytime_weather_rb if install_saytime_weather_rb_flag
   install_sayip_node_utils if install_sayip_node_utils_flag
