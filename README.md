@@ -1,6 +1,6 @@
 # M-App Install (Ruby)
 
-Ruby-based multi-app installer for AllStarLink v3. Installs **AllScan**, **DVSwitch Server**, **SM-Elite**, **SkywarnPlus-NG**, **saytime-weather-rb**, **sayip-node-utils**, and **internet-monitor** (primarily for mobile nodes).
+Ruby-based installer for **AllStarLink 3 (ASL3)** nodes. One script (`asl3_mapp.rb`) can install **AllScan**, **DVSwitch Server**, **SM-Elite** (node dashboard), **SkywarnPlus-NG**, **saytime-weather-rb**, **sayip-node-utils**, and **internet-monitor** (mobile nodes). SM-Elite and the other hardenedpenguin packages are installed via [hardenedpenguin APT](https://github.com/hardenedpenguin/hardenedpenguin-apt); AllScan and DVSwitch use their upstream installers.
 
 ## Requirements
 
